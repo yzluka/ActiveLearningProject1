@@ -1,0 +1,14 @@
+Preprocessing: 
+    1. clip at .5, 99.5 percentile, then z-normalization
+    2. Horizontal and vertial flips, affine-transformation and Random Brightness and Contrast variation, resize and pad to (512,512)
+
+train: [0-6]*
+test: others
+
+losses:
+D: Discriminator Loss (BCE)
+R: Reconstruction Loss (L1)
+A: generator (adversarial) Loss (BCE)
+O: Orthogonal Loss of the AE weights (weight orthogonality)
+M: Discriminator Feture matching loss between the latent of the original and the reconstructed (L1 loss)
+F: Feature loss, the activation map should be different across each channel. 
